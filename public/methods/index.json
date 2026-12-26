@@ -1,4 +1,7 @@
+
 [
   "image_watermark.json",
-  "audio_marker.json"
+  "audio_marker.json",
+  "group_n061_audio_embed.json",
+  "group_n061_audio_extract.json"
 ]

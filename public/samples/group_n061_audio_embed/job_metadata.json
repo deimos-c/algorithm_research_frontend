@@ -1,0 +1,11 @@
+{
+  "method_id": "group_n061_audio_embed",
+  "job_id": "8934203c-22e9-44ee-814c-3da5515ad512",
+  "audio_id": "748ca0a7-0f8d-44cf-b1df-c5572530c084",
+  "strength": 0.05,
+  "original_bits": "10110010101100101011001010110010",
+  "sample_rate": 44100,
+  "duration": 30.0,
+  "clipping_ratio": 0.0,
+  "note": "提取水印时需要使用本任务的 job_id。"
+}
