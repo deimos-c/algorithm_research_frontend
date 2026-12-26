@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "id": "group_n061_audio_extract",
+  "title": "基于音频水印算法的水印提取",
+  "english": "Audio Watermark Extraction",
+  "category": "内容水印",
+  "summary": "从含水印 WAV 音频中提取二进制水印序列，并计算比特错误率 BER。",
+  "description": "本方法调用音频数字水印系统的后端提取算法。用户上传含水印 WAV 音频，并提供嵌入阶段生成的 job_id，系统根据任务记录恢复水印参数和原始水印信息，完成水印提取，并返回提取比特序列、正确比特数、错误比特数及 BER 等结果。",
+  "team": "N061组",
+  "version": "1.0.0",
+  "runtime": "Python · CPU",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "含水印 WAV 音频",
+      "kind": "audio",
+      "accept": ["audio/wav"],
+      "required": true,
+      "max_mb": 50
+    }
+  ],
+  "parameters": [
+    {
+      "name": "job_id",
+      "label": "嵌入任务 ID",
+      "type": "text",
+      "default": "8934203c-22e9-44ee-814c-3da5515ad512",
+      "required": true,
+      "max_length": 100,
+      "help": "填写嵌入阶段返回的任务 ID。可以从嵌入接口返回的任务信息 JSON 中获取。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "32 比特音频水印提取实例",
+      "description": "使用嵌入阶段实际生成的含水印音频进行提取。该样例恢复出全部 32 个水印比特，正确比特数为 32，错误比特数为 0，BER 为 0。",
+      "input": {
+        "src": "samples/group_n061_audio_extract/input.wav",
+        "kind": "audio",
+        "label": "含水印测试音频"
+      },
+      "output": {
+        "src": "samples/group_n061_audio_extract/output.json",
+        "kind": "json",
+        "label": "水印提取结果"
+      },
+      "parameters": {
+        "job_id": "8934203c-22e9-44ee-814c-3da5515ad512"
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://114.116.245.147/api/platform/extract"
+  }
+}

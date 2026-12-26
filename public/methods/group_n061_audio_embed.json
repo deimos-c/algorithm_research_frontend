@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "id": "group_n061_audio_embed",
+  "title": "基于音频水印算法的水印嵌入",
+  "english": "Audio Watermark Embedding",
+  "category": "内容水印",
+  "summary": "将指定的二进制水印序列嵌入 WAV 音频，生成含水印音频文件。",
+  "description": "本方法基于音频数字水印系统的核心算法实现水印嵌入。用户上传 WAV 音频，指定二进制水印序列和嵌入强度，系统调用后端算法完成水印嵌入，并返回含水印 WAV 音频及任务信息 JSON。任务信息中包含后续提取所需的 job_id。",
+  "team": "N061组",
+  "version": "1.0.0",
+  "runtime": "Python · CPU",
+  "inputs": [
+    {
+      "name": "audio",
+      "label": "原始 WAV 音频",
+      "kind": "audio",
+      "accept": ["audio/wav"],
+      "required": true,
+      "max_mb": 50
+    }
+  ],
+  "parameters": [
+    {
+      "name": "bits",
+      "label": "水印二进制序列",
+      "type": "textarea",
+      "default": "10110010101100101011001010110010",
+      "required": true,
+      "max_length": 1000,
+      "help": "仅允许输入 0 和 1。嵌入后请保存任务信息中的 job_id，用于后续水印提取。"
+    },
+    {
+      "name": "strength",
+      "label": "水印嵌入强度",
+      "type": "number",
+      "default": 0.05,
+      "min": 0.001,
+      "max": 0.1,
+      "step": 0.005,
+      "required": true,
+      "help": "控制水印嵌入强度，数值越大，水印修改幅度通常越大。"
+    }
+  ],
+  "examples": [
+    {
+      "title": "32 比特音频水印嵌入实例",
+      "description": "使用真实 WAV 测试音频，嵌入 32 比特二进制水印，嵌入强度为 0.05。右侧为算法实际生成的含水印 WAV 音频。",
+      "input": {
+        "src": "samples/group_n061_audio_embed/input.wav",
+        "kind": "audio",
+        "label": "原始测试音频"
+      },
+      "output": {
+        "src": "samples/group_n061_audio_embed/output.wav",
+        "kind": "audio",
+        "label": "嵌入水印后的音频"
+      },
+      "parameters": {
+        "bits": "10110010101100101011001010110010",
+        "strength": 0.05
+      }
+    }
+  ],
+  "adapter": {
+    "type": "http",
+    "endpoint": "http://114.116.245.147/api/platform/embed"
+  }
+}
